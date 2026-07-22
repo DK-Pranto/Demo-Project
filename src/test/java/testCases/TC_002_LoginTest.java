@@ -1,0 +1,69 @@
+package testCases;
+
+import org.testng.Assert;
+import org.testng.annotations.Test;
+
+import pageObjects.AccountRegistrationPage;
+import pageObjects.HomePage;
+import pageObjects.LoginPage;
+import pageObjects.MyAccountPage;
+import testBase.BaseClass;
+
+public class TC_002_LoginTest extends BaseClass {
+	
+	
+	@Test(groups= {"sanity","master"})
+	public void verify_login()
+	{
+		logger.info("**** Strting TC_002_LoginTest***");
+		logger.debug("capturing application debug logs..");
+		
+		
+	
+		try
+		{
+		
+		//homepage
+		HomePage hp=new HomePage(driver);
+		hp.clickMyAccount();
+		logger.info("clicked on myaccount link on the hope page..");
+		hp.clickLogin();
+		logger.info("clicked on login link under myaccount..");
+		
+		//Login page
+		AccountRegistrationPage lp=new AccountRegistrationPage(driver);
+		logger.info("Entering valid email and password");
+		lp.setEmail(p.getProperty("email"));
+		lp.setPassword(p.getProperty("pasword"));
+		//lp.clickLogin();
+		logger.info("clicked on login button");
+		
+		//MyAccountPage
+		MyAccountPage mac=new MyAccountPage(driver);
+
+		
+		boolean targetPage=mac.isMyAccountPageExists();
+		
+		if(targetPage==true)
+		{
+			logger.info("Login test passed..");
+			Assert.assertTrue(true);
+			
+		} 
+		else
+		{
+			logger.info("Login test failed..");
+			Assert.fail();
+			
+	     	}
+		}
+		catch(Exception e)
+		{
+			Assert.fail();
+		}
+		
+		logger.info("finished");
+		
+	}
+
+}

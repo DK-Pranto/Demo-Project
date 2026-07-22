@@ -1,0 +1,2 @@
+cdC:\Users\dkpra\eclipse-workspace\opencart
+mvn test
